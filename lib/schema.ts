@@ -28,6 +28,7 @@ export const personSchema = {
     "AI engineering",
     "AI agents",
     "Retrieval-augmented generation (RAG)",
+    "Python",
     "AI automation",
     "AI receptionists",
     "CRM development",
