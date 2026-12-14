@@ -1037,12 +1037,10 @@ export const projects: Project[] = [
     client: "JKK Construction Services",
     year: "2024",
     disciplines: ["full-stack"],
-    live: true,
     summary:
       "Company site with portfolio, testimonials and an appointment booking system with automated email notifications and an admin dashboard.",
     stack: ["PHP", "MySQL", "PHPMailer"],
     cover: { src: jkkCover, alt: "JKK Construction Services homepage." },
-    liveUrl: "https://jkkconstructionservices.com/",
     result: "40% increase in client inquiries",
   },
   {
