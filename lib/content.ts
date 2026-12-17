@@ -359,7 +359,14 @@ export const experience: Role[] = [
   },
 ];
 
-export const education = [{ period: "2021 – 2025", title: "BS Information Technology", place: "Cavite State University" }];
+export const education = [
+  {
+    period: "2021 – Aug 2025",
+    title: "BS Information Technology",
+    place: "Cavite State University",
+    status: "Graduated August 2025",
+  },
+];
 
 export const testimonials = [
   {

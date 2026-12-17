@@ -127,7 +127,9 @@ export default function AboutPage() {
               <p className="label text-faint lg:col-span-3 lg:pt-2">{e.period}</p>
               <div className="lg:col-span-9">
                 <h3 className="text-2xl tracking-[-0.03em] text-fg">{e.title}</h3>
-                <p className="mt-1 text-muted">{e.place} · Education</p>
+                <p className="mt-1 text-muted">
+                  {e.place} · {e.status}
+                </p>
               </div>
             </li>
           ))}
