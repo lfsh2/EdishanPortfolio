@@ -30,6 +30,7 @@ import echoCover from "@/assets/work/echo/cover.png";
 import heygenPodcastCover from "@/assets/work/heygen-podcast/cover.png";
 import teamBotCover from "@/assets/work/ai-team-bot/cover.png";
 import smsOutboundCover from "@/assets/work/sms-outbound/cover.png";
+import ghlSmsCover from "@/assets/work/ghl-sms-outbound/cover.png";
 import inmCover from "@/assets/work/inm/cover.png";
 import gymCover from "@/assets/work/gym/cover.png";
 import jkkCover from "@/assets/work/jkk/cover.png";
@@ -931,8 +932,95 @@ export const projects: Project[] = [
         },
       ],
       related: [
+        { label: "The same system on GoHighLevel", href: "/work/ghl-outbound-sms" },
         { label: "AI automation services", href: "/services/ai-automation" },
         { label: "AI Lead Qualification Engine", href: "/work/ai-lead-qualification" },
+        { label: "Automation workflow breakdowns", href: "/automations" },
+      ],
+      gallery: [],
+    },
+  },
+  {
+    slug: "ghl-outbound-sms",
+    title: "GoHighLevel Outbound SMS System: A2P-Approved Bulk Marketing",
+    shortTitle: "GoHighLevel Outbound SMS",
+    client: "Private client",
+    year: "",
+    disciplines: ["automation"],
+    summary:
+      "The GoHighLevel version of my large-batch outbound SMS system. Contacts and campaigns are managed in GoHighLevel's pipelines, and GHL workflows send the marketing texts in large batches through A2P-approved (10DLC-registered) numbers. It's the same kind of system as my custom build, set up inside GoHighLevel instead of with its own pipeline and management.",
+    stack: ["GoHighLevel", "GHL workflows", "GHL pipelines", "A2P 10DLC", "Bulk SMS"],
+    cover: {
+      src: ghlSmsCover,
+      alt: "Diagram: GoHighLevel contacts and a campaign feed GHL workflows, which send large batches through A2P-approved 10DLC numbers to recipients. GoHighLevel holds the pipelines and contact management.",
+    },
+    result: "Large-batch outbound SMS from A2P-approved numbers, run inside GoHighLevel",
+    seo: {
+      title: "GoHighLevel Bulk SMS System with A2P 10DLC",
+      description:
+        "How I built a large-batch outbound SMS marketing system on GoHighLevel: GHL pipelines and workflows sending through A2P-approved 10DLC numbers.",
+    },
+    updated: "2026-12-18",
+    caseStudy: {
+      kind: "GoHighLevel SMS automation",
+      headline: "Bulk SMS marketing, built inside GoHighLevel.",
+      metrics: [],
+      problem: [
+        "Large marketing sends can't be done by hand, and high-volume texts from unregistered numbers get filtered or blocked by the carriers.",
+        "This client wanted the outbound SMS system to run inside GoHighLevel, the platform where they already work.",
+      ],
+      role: {
+        title: "GoHighLevel automation engineer",
+        scope: [
+          "Setting up the GoHighLevel pipelines and contact management",
+          "Building the GHL workflows that send the batches",
+          "Sending through A2P-approved (10DLC-registered) numbers",
+          "Testing the sends end to end",
+        ],
+      },
+      architecture: {
+        intro:
+          "Contacts and campaigns are managed in GoHighLevel's pipelines. GHL workflows pick up a campaign and send it in large batches through the A2P-approved numbers.",
+        stages: [
+          { label: "01 Audience", title: "GoHighLevel contacts", nodes: ["Managed in GHL", "Grouped for each campaign"] },
+          { label: "02 Campaign", title: "Message + audience", nodes: ["What to send", "Who receives it"] },
+          { label: "03 Automate", title: "GHL workflows", nodes: ["Large batches", "Sent on schedule"] },
+          { label: "04 Deliver", title: "A2P-approved numbers", nodes: ["10DLC-registered senders", "Outbound marketing SMS"] },
+        ],
+        crossCutting: ["Runs inside GoHighLevel", "Approved numbers keep high-volume sends compliant"],
+      },
+      implementation: [
+        {
+          title: "GoHighLevel pipelines and contacts",
+          body: "The pipeline and contact management are GoHighLevel's own, so the client manages audiences and campaigns in a platform they already use.",
+        },
+        {
+          title: "GHL workflows for large batches",
+          body: "GHL workflows take a campaign and send it out in large batches, so a big list goes out without anyone sending messages by hand.",
+        },
+        {
+          title: "A2P-approved numbers",
+          body: "Every message goes out from A2P-approved, 10DLC-registered numbers, which is what keeps high-volume marketing from being filtered as spam.",
+        },
+      ],
+      outcome: [
+        "Outbound SMS marketing at volume, run from inside GoHighLevel",
+        "Every batch goes out from A2P-approved numbers",
+        "Audiences and campaigns managed in GoHighLevel's pipelines",
+      ],
+      faq: [
+        {
+          q: "GoHighLevel or a custom system: which should I use?",
+          a: "I've built this system both ways. GoHighLevel suits a business that already runs on it and wants everything in one platform. A custom system, with its own pipeline and management, suits a business that needs the system to work its own way.",
+        },
+        {
+          q: "Can you set this up in my GoHighLevel account?",
+          a: "Yes. I can build the pipelines and workflows and help with the A2P registration for your numbers. Book a call or message me on WhatsApp to talk it through.",
+        },
+      ],
+      related: [
+        { label: "The custom-built version of this system", href: "/work/outbound-sms-marketing" },
+        { label: "AI automation services", href: "/services/ai-automation" },
         { label: "Automation workflow breakdowns", href: "/automations" },
       ],
       gallery: [],
