@@ -856,17 +856,17 @@ export const projects: Project[] = [
     year: "",
     disciplines: ["automation"],
     summary:
-      "A system for large outbound SMS marketing campaigns. I built the system and the automation workflows behind it: contact lists and campaigns live in one place, and workflows send the messages in large batches through A2P-approved (10DLC-registered) numbers, so high-volume marketing goes out compliantly instead of being filtered as spam.",
-    stack: ["A2P 10DLC", "SMS", "Automation workflows", "CRM", "Webhooks"],
+      "A custom system for large-batch outbound SMS marketing. I built the system and the automation workflows behind it: it has its own pipeline and management for contacts and campaigns, and the workflows send messages in large batches through A2P-approved (10DLC-registered) numbers, so high-volume marketing goes out compliantly instead of being filtered as spam. I've also built the same kind of system on GoHighLevel; this one is a separate build with its own pipeline and management.",
+    stack: ["Custom system", "A2P 10DLC", "Bulk SMS", "Pipeline management", "Automation workflows", "Webhooks"],
     cover: {
       src: smsOutboundCover,
-      alt: "Diagram: contact lists and a campaign feed automation workflows, which send large batches through A2P-approved 10DLC numbers to recipients. Everything lives in one system.",
+      alt: "Diagram: contact lists and a campaign feed automation workflows, which send large batches through A2P-approved 10DLC numbers to recipients. The custom system holds the pipeline and management.",
     },
     result: "Large-batch outbound SMS through A2P-approved numbers, fully automated",
     seo: {
       title: "Outbound SMS Marketing System with A2P 10DLC",
       description:
-        "How I built an automated outbound SMS marketing system that sends large batches through A2P-approved 10DLC numbers, with contacts, campaigns and workflows in one place.",
+        "How I built a custom outbound SMS system that sends large batches through A2P-approved 10DLC numbers, with its own pipeline and management, separate from GoHighLevel.",
     },
     updated: "2026-12-18",
     caseStudy: {
@@ -880,7 +880,7 @@ export const projects: Project[] = [
       role: {
         title: "Automation engineer, system and workflow build",
         scope: [
-          "Building the system that holds contacts and campaigns",
+          "Building the custom system, with its own pipeline and management",
           "Building the automation workflows that send the batches",
           "Sending through A2P-approved (10DLC-registered) numbers",
           "Testing the sends end to end",
@@ -888,19 +888,23 @@ export const projects: Project[] = [
       },
       architecture: {
         intro:
-          "Contacts and campaigns live in the system. Automation workflows pick up a campaign, split the audience into large batches and send them through the A2P-approved numbers.",
+          "Contacts and campaigns are managed in the system's own pipeline. Automation workflows pick up a campaign, split the audience into large batches and send them through the A2P-approved numbers.",
         stages: [
           { label: "01 Audience", title: "Contact lists", nodes: ["Stored in the system", "Grouped for each campaign"] },
           { label: "02 Campaign", title: "Message + audience", nodes: ["What to send", "Who receives it"] },
           { label: "03 Automate", title: "Workflows", nodes: ["Large batches", "Sent on schedule"] },
           { label: "04 Deliver", title: "A2P-approved numbers", nodes: ["10DLC-registered senders", "Outbound marketing SMS"] },
         ],
-        crossCutting: ["Everything runs from one system", "Approved numbers keep high-volume sends compliant"],
+        crossCutting: ["Its own pipeline and management, not a GoHighLevel setup", "Approved numbers keep high-volume sends compliant"],
       },
       implementation: [
         {
-          title: "One system for contacts and campaigns",
-          body: "The contact lists and the campaigns sit in the same system, so the audience for each send is picked from data that is already there instead of exported and re-uploaded.",
+          title: "Its own pipeline and management",
+          body: "The system has its own pipeline and management for contacts and campaigns, so the audience for each send is picked from data that is already there instead of exported and re-uploaded.",
+        },
+        {
+          title: "Built separately from GoHighLevel",
+          body: "I've also built the same kind of large-batch SMS system on GoHighLevel. This one is a separate build: the pipeline and management are part of the system itself rather than GoHighLevel's.",
         },
         {
           title: "Workflows that send in large batches",
@@ -914,7 +918,7 @@ export const projects: Project[] = [
       outcome: [
         "Outbound SMS marketing that runs at volume without manual sending",
         "Every batch goes out from A2P-approved numbers",
-        "Contacts, campaigns and workflows managed in one system",
+        "Its own pipeline and management for contacts and campaigns",
       ],
       faq: [
         {
@@ -923,7 +927,7 @@ export const projects: Project[] = [
         },
         {
           q: "Can you build an outbound SMS system like this for my business?",
-          a: "Yes. I can set up the system, the automation workflows and the A2P registration for your numbers. Book a call or message me on WhatsApp to talk it through.",
+          a: "Yes, either as a custom system like this one or on GoHighLevel, which I've also built it on. I can set up the system, the automation workflows and the A2P registration for your numbers. Book a call or message me on WhatsApp to talk it through.",
         },
       ],
       related: [
