@@ -29,6 +29,7 @@ import cozyCover from "@/assets/work/cozy-crave/cover.png";
 import echoCover from "@/assets/work/echo/cover.png";
 import heygenPodcastCover from "@/assets/work/heygen-podcast/cover.png";
 import teamBotCover from "@/assets/work/ai-team-bot/cover.png";
+import smsOutboundCover from "@/assets/work/sms-outbound/cover.png";
 import inmCover from "@/assets/work/inm/cover.png";
 import gymCover from "@/assets/work/gym/cover.png";
 import jkkCover from "@/assets/work/jkk/cover.png";
@@ -841,6 +842,92 @@ export const projects: Project[] = [
       related: [
         { label: "AI automation services", href: "/services/ai-automation" },
         { label: "AI Podcast Avatar: another AI build", href: "/work/heygen-podcast-avatar" },
+        { label: "AI Lead Qualification Engine", href: "/work/ai-lead-qualification" },
+        { label: "Automation workflow breakdowns", href: "/automations" },
+      ],
+      gallery: [],
+    },
+  },
+  {
+    slug: "outbound-sms-marketing",
+    title: "Outbound SMS Marketing System: A2P-Approved, Automated",
+    shortTitle: "Outbound SMS Marketing",
+    client: "Private client",
+    year: "",
+    disciplines: ["automation"],
+    summary:
+      "A system for large outbound SMS marketing campaigns. I built the system and the automation workflows behind it: contact lists and campaigns live in one place, and workflows send the messages in large batches through A2P-approved (10DLC-registered) numbers, so high-volume marketing goes out compliantly instead of being filtered as spam.",
+    stack: ["A2P 10DLC", "SMS", "Automation workflows", "CRM", "Webhooks"],
+    cover: {
+      src: smsOutboundCover,
+      alt: "Diagram: contact lists and a campaign feed automation workflows, which send large batches through A2P-approved 10DLC numbers to recipients. Everything lives in one system.",
+    },
+    result: "Large-batch outbound SMS through A2P-approved numbers, fully automated",
+    seo: {
+      title: "Outbound SMS Marketing System with A2P 10DLC",
+      description:
+        "How I built an automated outbound SMS marketing system that sends large batches through A2P-approved 10DLC numbers, with contacts, campaigns and workflows in one place.",
+    },
+    updated: "2026-12-18",
+    caseStudy: {
+      kind: "Outbound SMS automation",
+      headline: "Thousands of texts, sent by a system, on numbers carriers trust.",
+      metrics: [],
+      problem: [
+        "Sending marketing texts by hand doesn't scale past a small list, and blasting large volumes from unregistered numbers gets messages filtered or blocked by the carriers.",
+        "The client needed outbound SMS marketing that could run at volume, from approved numbers, without someone pressing send on every batch.",
+      ],
+      role: {
+        title: "Automation engineer, system and workflow build",
+        scope: [
+          "Building the system that holds contacts and campaigns",
+          "Building the automation workflows that send the batches",
+          "Sending through A2P-approved (10DLC-registered) numbers",
+          "Testing the sends end to end",
+        ],
+      },
+      architecture: {
+        intro:
+          "Contacts and campaigns live in the system. Automation workflows pick up a campaign, split the audience into large batches and send them through the A2P-approved numbers.",
+        stages: [
+          { label: "01 Audience", title: "Contact lists", nodes: ["Stored in the system", "Grouped for each campaign"] },
+          { label: "02 Campaign", title: "Message + audience", nodes: ["What to send", "Who receives it"] },
+          { label: "03 Automate", title: "Workflows", nodes: ["Large batches", "Sent on schedule"] },
+          { label: "04 Deliver", title: "A2P-approved numbers", nodes: ["10DLC-registered senders", "Outbound marketing SMS"] },
+        ],
+        crossCutting: ["Everything runs from one system", "Approved numbers keep high-volume sends compliant"],
+      },
+      implementation: [
+        {
+          title: "One system for contacts and campaigns",
+          body: "The contact lists and the campaigns sit in the same system, so the audience for each send is picked from data that is already there instead of exported and re-uploaded.",
+        },
+        {
+          title: "Workflows that send in large batches",
+          body: "Automation workflows take a campaign and send it out in large batches, so a big list goes out without anyone sending messages by hand.",
+        },
+        {
+          title: "A2P-approved numbers",
+          body: "Every message goes out from A2P-approved, 10DLC-registered numbers. Carriers treat registered business traffic as legitimate, which is what keeps high-volume marketing from being filtered as spam.",
+        },
+      ],
+      outcome: [
+        "Outbound SMS marketing that runs at volume without manual sending",
+        "Every batch goes out from A2P-approved numbers",
+        "Contacts, campaigns and workflows managed in one system",
+      ],
+      faq: [
+        {
+          q: "What is A2P 10DLC?",
+          a: "A2P (application-to-person) 10DLC is the US carrier registration for businesses that send text messages from regular 10-digit numbers. Registering the brand and campaign is what lets high-volume business texts get delivered instead of filtered.",
+        },
+        {
+          q: "Can you build an outbound SMS system like this for my business?",
+          a: "Yes. I can set up the system, the automation workflows and the A2P registration for your numbers. Book a call or message me on WhatsApp to talk it through.",
+        },
+      ],
+      related: [
+        { label: "AI automation services", href: "/services/ai-automation" },
         { label: "AI Lead Qualification Engine", href: "/work/ai-lead-qualification" },
         { label: "Automation workflow breakdowns", href: "/automations" },
       ],
