@@ -462,9 +462,6 @@ export const skills = [
     group: "Backend",
     items: ["Python", "Node.js", "Laravel", "CodeIgniter", "Java Spring Boot", "PHP", "PostgreSQL", "MySQL", "REST APIs", "GraphQL"],
   },
-  {
-    group: "Frontend & design",
-    items: ["TypeScript", "React", "Next.js", "Tailwind CSS", "shadcn/ui", "Three.js", "Figma", "UI/UX design", "Wireframes & prototypes"],
-  },
+  { group: "Frontend", items: ["TypeScript", "React", "Next.js", "Tailwind CSS", "shadcn/ui", "Three.js"] },
   { group: "Infrastructure", items: ["AWS (EC2, RDS, S3, Lambda)", "Vercel", "Azure", "VPS / cPanel", "CI/CD"] },
 ];
