@@ -337,6 +337,16 @@ export const experience: Role[] = [
     tools: ["React", "Redux", "Context API"],
   },
   {
+    period: "Mar 2023 – May 2023",
+    company: "Freelance client",
+    title: "UI/UX Designer",
+    points: [
+      "Designed wireframes and clickable prototypes in Figma so stakeholders could test solutions before development",
+      "Worked with developers to make sure designs shipped as intended, and presented concepts to cross-functional teams",
+    ],
+    tools: ["Figma", "Wireframing", "Prototyping"],
+  },
+  {
     period: "2022 – 2024",
     company: "Freelance clients",
     title: "PHP Developer (Laravel, CodeIgniter & native PHP)",
@@ -452,6 +462,9 @@ export const skills = [
     group: "Backend",
     items: ["Python", "Node.js", "Laravel", "CodeIgniter", "Java Spring Boot", "PHP", "PostgreSQL", "MySQL", "REST APIs", "GraphQL"],
   },
-  { group: "Frontend", items: ["TypeScript", "React", "Next.js", "Tailwind CSS", "shadcn/ui", "Three.js"] },
+  {
+    group: "Frontend & design",
+    items: ["TypeScript", "React", "Next.js", "Tailwind CSS", "shadcn/ui", "Three.js", "Figma", "UI/UX design", "Wireframes & prototypes"],
+  },
   { group: "Infrastructure", items: ["AWS (EC2, RDS, S3, Lambda)", "Vercel", "Azure", "VPS / cPanel", "CI/CD"] },
 ];
