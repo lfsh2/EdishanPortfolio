@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 
 import { BottomNav } from "@/components/bottom-nav";
 import { Footer } from "@/components/footer";
@@ -89,6 +90,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <BottomNav />
         <WhatsAppChat />
         <RevealObserver />
+        {/* Vercel Web Analytics: page views and visitors, kept in the Vercel dashboard. */}
+        <Analytics />
         {/* Microsoft Clarity: session recordings and heatmaps. */}
         <Script id="microsoft-clarity" strategy="afterInteractive">
           {`(function(c,l,a,r,i,t,y){
