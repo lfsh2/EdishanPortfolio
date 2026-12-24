@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import portrait from "@/assets/people/headshot.jpg";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
@@ -9,25 +9,48 @@ import { site } from "@/lib/site";
 
 const fallback = "Hi Edishan, I found your portfolio and I'd like to talk about a project.";
 
+/** Fired by the mobile bottom nav to open or close the chat; the chat reports its state back on STATE. */
+export const WHATSAPP_TOGGLE = "whatsapp-chat:toggle";
+export const WHATSAPP_STATE = "whatsapp-chat:state";
+
 /** Floating chat panel. Sending opens WhatsApp with the visitor's message already typed. */
 export function WhatsAppChat() {
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
+
+  // On mobile the launcher lives in the bottom nav, so the floating button never sits on top of the page text.
+  useEffect(() => {
+    const onToggle = () => {
+      openerRef.current = document.activeElement as HTMLElement | null;
+      setOpen((v) => !v);
+    };
+    window.addEventListener(WHATSAPP_TOGGLE, onToggle);
+    return () => window.removeEventListener(WHATSAPP_TOGGLE, onToggle);
+  }, []);
+
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent(WHATSAPP_STATE, { detail: open }));
+  }, [open]);
+
+  const close = useCallback(() => {
+    setOpen(false);
+    // Return focus to whichever launcher opened the chat, if it is still visible.
+    const back = openerRef.current?.isConnected && openerRef.current.offsetParent ? openerRef.current : toggleRef.current;
+    back?.focus();
+  }, []);
 
   useEffect(() => {
     if (!open) return;
     inputRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOpen(false);
-        toggleRef.current?.focus();
-      }
+      if (e.key === "Escape") close();
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [open]);
+  }, [open, close]);
 
   const send = () => {
     const message = text.trim() || fallback;
@@ -56,7 +79,7 @@ export function WhatsAppChat() {
             </span>
             <button
               type="button"
-              onClick={() => setOpen(false)}
+              onClick={close}
               aria-label="Close chat"
               className="grid size-9 place-items-center rounded-full text-white/80 transition-colors hover:bg-white/10 hover:text-white"
             >
@@ -121,11 +144,14 @@ export function WhatsAppChat() {
       <button
         ref={toggleRef}
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          openerRef.current = toggleRef.current;
+          setOpen((v) => !v);
+        }}
         aria-expanded={open}
         aria-controls={open ? "whatsapp-chat" : undefined}
         aria-label={open ? "Close WhatsApp chat" : "Chat with Edishan on WhatsApp"}
-        className="grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_12px_30px_-10px_rgb(37_211_102/0.8)] transition-transform duration-200 hover:-translate-y-0.5"
+        className="hidden size-14 place-items-center rounded-full bg-[#25D366] md:grid text-white shadow-[0_12px_30px_-10px_rgb(37_211_102/0.8)] transition-transform duration-200 hover:-translate-y-0.5"
       >
         {open ? (
           <svg aria-hidden viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
